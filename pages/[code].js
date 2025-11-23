@@ -11,6 +11,11 @@ export default function CodeStats() {
   const router = useRouter();
   const { code } = router.query;
 
+  // Prevent SSR/SSG for this page
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
   useEffect(() => {
     // This page should only be accessed via /code/:code
     // If accessed directly, redirect to stats page
@@ -34,4 +39,11 @@ export default function CodeStats() {
       </div>
     </div>
   );
+}
+
+// Disable static generation to prevent build errors
+export async function getServerSideProps() {
+  return {
+    props: {},
+  };
 }

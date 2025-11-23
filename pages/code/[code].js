@@ -9,6 +9,11 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000'
 export default function CodeStats() {
   const router = useRouter();
   const { code } = router.query;
+
+  // Prevent SSR/SSG for this page
+  if (typeof window === 'undefined') {
+    return null;
+  }
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -17,6 +22,7 @@ export default function CodeStats() {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     // Check for saved theme preference or use system preference
     const savedTheme = localStorage.getItem('theme') || 
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -25,6 +31,7 @@ export default function CodeStats() {
   }, []);
 
   const toggleTheme = () => {
+    if (typeof window === 'undefined') return;
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
@@ -116,6 +123,7 @@ export default function CodeStats() {
   }
 
   function copyToClipboard(text) {
+    if (typeof window === 'undefined') return;
     navigator.clipboard?.writeText(text).then(() => {
       setSuccess(`Copied: ${text}`);
       setTimeout(() => setSuccess(''), 2000);
@@ -123,6 +131,7 @@ export default function CodeStats() {
   }
 
   function copyShortUrl() {
+    if (typeof window === 'undefined') return;
     const shortUrl = `${window.location.origin}/${code}`;
     copyToClipboard(shortUrl);
   }
@@ -266,7 +275,7 @@ export default function CodeStats() {
       <div className="stat-layout">
         <div className="stat-hero fade-in">
           <div className="pill accent">Analytics snapshot</div>
-          <h1 className="stat-hero-title">{window.location.origin}/{data.code}</h1>
+          <h1 className="stat-hero-title">{typeof window !== 'undefined' ? window.location.origin : ''}/${data.code}</h1>
           <p className="stat-meta">
             <span><strong>{data.clicks || 0}</strong> total clicks</span>
             <span><strong>{data.last_clicked ? new Date(data.last_clicked).toLocaleDateString() : '—'}</strong> last engagement</span>
@@ -382,4 +391,11 @@ export default function CodeStats() {
       </div>
     </div>
   );
+}
+
+// Disable static generation to prevent build errors
+export async function getServerSideProps() {
+  return {
+    props: {},
+  };
 }

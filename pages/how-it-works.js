@@ -63,16 +63,16 @@ export default function HowItWorks() {
   }, []);
 
   const toggleTheme = () => {
+    if (typeof window === 'undefined') return;
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
 
-    if (typeof window !== 'undefined') {
-      window.localStorage?.setItem('theme', next);
-      document.documentElement.setAttribute('data-theme', next);
-    }
+    window.localStorage?.setItem('theme', next);
+    document.documentElement.setAttribute('data-theme', next);
   };
 
   const handleCopy = async () => {
+    if (typeof window === 'undefined') return;
     if (typeof navigator === 'undefined' || !navigator?.clipboard?.writeText) {
       setCopyNote('Copy not supported here.');
       return;
@@ -215,4 +215,11 @@ export default function HowItWorks() {
       </div>
     </div>
   );
+}
+
+// Disable static generation to prevent build errors
+export async function getServerSideProps() {
+  return {
+    props: {},
+  };
 }

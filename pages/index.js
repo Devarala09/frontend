@@ -155,6 +155,7 @@ export default function Dashboard() {
   }
 
   function copyToClipboard(code) {
+    if (typeof window === 'undefined') return;
     const shortUrl = `${API_BASE.replace('http://localhost:5000', window.location.origin)}/${code}`;
     navigator.clipboard?.writeText(shortUrl).then(() => {
       setSuccess(`Copied: ${shortUrl}`);
@@ -166,6 +167,7 @@ export default function Dashboard() {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     // Check for saved theme preference or use system preference
     const savedTheme = localStorage.getItem('theme') || 
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -507,4 +509,11 @@ export default function Dashboard() {
       </div>
     </div>
   );
+}
+
+// Disable static generation to prevent build errors
+export async function getServerSideProps() {
+  return {
+    props: {},
+  };
 }
