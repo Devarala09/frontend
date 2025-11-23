@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { FiArrowLeft, FiCopy, FiExternalLink, FiTrash2, FiSun, FiMoon, FiActivity, FiClock, FiMousePointer } from 'react-icons/fi';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ;
 
 export default function CodeStats() {
   const router = useRouter();

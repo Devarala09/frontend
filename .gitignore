@@ -31,3 +31,5 @@ Thumbs.db
 
 # Vercel
 .vercel
+package-lock.json
+.evn.example

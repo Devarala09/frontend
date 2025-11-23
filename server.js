@@ -4,9 +4,9 @@ const next = require('next');
 const httpProxy = require('http-proxy');
 
 const dev = process.env.NODE_ENV !== 'production';
-const hostname = 'localhost';
-const port = 3000;
-const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:5000';
+const hostname = process.env.NODE_ENV === 'production' ? '0.0.0.0' : 'localhost';
+const port = parseInt(process.env.PORT || '3000', 10);
+const backendUrl = process.env.NEXT_PUBLIC_API_BASE_URL ;
 
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
